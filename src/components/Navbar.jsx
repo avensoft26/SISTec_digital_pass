@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { PLAY_STORE_URL } from '../constants/links';
 import '../styles/navbar.css';
 
 const NAV_LINKS = [
@@ -177,7 +178,7 @@ export default function Navbar({ dark, setDark }) {
             </AnimatePresence>
           </motion.button>
 
-          <a href="#download" className="btn-nav-cta hide-mobile">Download</a>
+          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-nav-cta hide-mobile">Download</a>
 
           <button
             className="hamburger-btn"
@@ -229,7 +230,7 @@ export default function Navbar({ dark, setDark }) {
               </motion.a>
             ))}
             <div className="drawer-bottom">
-              <a href="#download" className="btn-nav-cta" onClick={() => setMobileOpen(false)}>
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-nav-cta" onClick={() => setMobileOpen(false)}>
                 Download App
               </a>
             </div>

@@ -1,40 +1,10 @@
-import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { PLAY_STORE_URL } from '../constants/links';
 import '../styles/download.css';
 
 export default function DownloadApp() {
-  const [downloading, setDownloading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [done, setDone] = useState(false);
-  const intervalRef = useRef(null);
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-
-  const startDownload = () => {
-    if (downloading || done) return;
-    setDownloading(true);
-    setProgress(0);
-
-    // Simulate progress then trigger real download
-    let p = 0;
-    intervalRef.current = setInterval(() => {
-      p += Math.random() * 15 + 5;
-      if (p >= 100) {
-        p = 100;
-        clearInterval(intervalRef.current);
-        setProgress(100);
-        setDone(true);
-        setDownloading(false);
-        // Trigger real download
-        const link = document.createElement('a');
-        link.href = '/app-release.apk';
-        link.download = 'SISTec-Digital-Pass.apk';
-        link.click();
-      } else {
-        setProgress(Math.floor(p));
-      }
-    }, 300);
-  };
 
   return (
     <section id="download" className="download-section" ref={ref}>
@@ -75,29 +45,15 @@ export default function DownloadApp() {
                 </div>
               </div>
 
-              {!done ? (
-                <button className="installer-btn" onClick={startDownload} disabled={downloading}>
-                  <span className="btn-text">{downloading ? 'Downloading...' : 'Download APK File'}</span>
-                  <span className="btn-subtext">Direct Download (21.3 MB)</span>
-                </button>
-              ) : (
-                <button className="installer-btn" style={{ background: 'var(--gradient-green)' }}>
-                  <span className="btn-text">✔ Download Complete</span>
-                  <span className="btn-subtext">Check your downloads folder</span>
-                </button>
-              )}
-
-              {(downloading || done) && (
-                <div className="installer-progress-container">
-                  <div className="progress-bar-status">
-                    <span>{done ? 'Complete!' : `Downloading... ${progress}%`}</span>
-                    {downloading && <span className="progress-spinner" />}
-                  </div>
-                  <div className="progress-bar-track">
-                    <div className="progress-bar-fill" style={{ width: `${progress}%` }} />
-                  </div>
-                </div>
-              )}
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="installer-btn"
+              >
+                <span className="btn-text">Get it on Google Play</span>
+                <span className="btn-subtext">Official Android App • Play Store</span>
+              </a>
 
               <div className="installer-security-info">
                 <span>🔒 Verified Safe by Google Play Protect</span>

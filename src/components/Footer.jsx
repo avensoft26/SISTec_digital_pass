@@ -1,3 +1,4 @@
+import { PLAY_STORE_URL } from '../constants/links';
 import '../styles/team.css';
 
 export default function Footer() {
@@ -17,7 +18,7 @@ export default function Footer() {
               <li><a href="#showcase">Student App</a></li>
               <li><a href="#showcase">Admin Dashboard</a></li>
               <li><a href="#tech-specs">Security Features</a></li>
-              <li><a href="#download">Download APK</a></li>
+              <li><a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Download App</a></li>
             </ul>
           </div>
           <div>

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useCountUp } from '../hooks/useCountUp';
+import { PLAY_STORE_URL } from '../constants/links';
 import '../styles/hero.css';
 
 const fadeUp = {
@@ -52,13 +53,13 @@ export default function Hero() {
             </motion.p>
 
             <motion.div className="hero-buttons" custom={4} variants={fadeUp}>
-              <a href="#download" className="btn-store">
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-store">
                 <svg viewBox="0 0 24 24">
                   <path d="M5 2c-.6 0-1 .4-1 1v18c0 .6.4 1 1 1h14c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1zm6 17c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm5-4H8V5h8z" />
                 </svg>
                 <div className="btn-store-text">
                   <span>Download App</span>
-                  <strong>Android APK</strong>
+                  <strong>Google Play</strong>
                 </div>
               </a>
               <a href="#video-guide" className="btn-secondary">
