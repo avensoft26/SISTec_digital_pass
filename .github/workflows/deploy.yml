@@ -37,7 +37,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_BASE_URL: /SISTec_digitala_pass/
+          VITE_BASE_URL: /SISTec_digital_pass/
         
       - name: Setup Pages
         uses: actions/configure-pages@v4
